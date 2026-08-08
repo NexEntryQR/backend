@@ -1,0 +1,42 @@
+CREATE TABLE event (
+    id BIGINT NOT NULL AUTO_INCREMENT,
+    name VARCHAR(160) NOT NULL,
+    venue VARCHAR(200) NOT NULL,
+    description TEXT NULL,
+    start_datetime DATETIME(6) NOT NULL,
+    end_datetime DATETIME(6) NOT NULL,
+    status ENUM('DRAFT', 'ACTIVE', 'CLOSED') NOT NULL DEFAULT 'DRAFT',
+    created_at DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+    updated_at DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6),
+    PRIMARY KEY (id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE zone (
+    id BIGINT NOT NULL AUTO_INCREMENT,
+    event_id BIGINT NOT NULL,
+    name VARCHAR(120) NOT NULL,
+    type ENUM('REGULAR', 'VIP', 'BACKSTAGE', 'MEDIA', 'CUSTOM') NOT NULL,
+    is_regular BOOLEAN NOT NULL DEFAULT TRUE,
+    capacity INT NOT NULL,
+    occupied INT NOT NULL DEFAULT 0,
+    version BIGINT NOT NULL DEFAULT 0,
+    created_at DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+    updated_at DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6),
+    PRIMARY KEY (id),
+    CONSTRAINT fk_zone_event FOREIGN KEY (event_id) REFERENCES event (id),
+    CONSTRAINT uq_zone_event_name UNIQUE (event_id, name),
+    CONSTRAINT chk_zone_occupancy CHECK (occupied >= 0 AND occupied <= capacity),
+    CONSTRAINT chk_zone_capacity CHECK (capacity > 0)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE gate (
+    id BIGINT NOT NULL AUTO_INCREMENT,
+    zone_id BIGINT NOT NULL,
+    name VARCHAR(120) NOT NULL,
+    direction_mode ENUM('IN', 'OUT', 'BOTH') NOT NULL,
+    active BOOLEAN NOT NULL DEFAULT TRUE,
+    created_at DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+    updated_at DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6),
+    PRIMARY KEY (id),
+    CONSTRAINT fk_gate_zone FOREIGN KEY (zone_id) REFERENCES zone (id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
