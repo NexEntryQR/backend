@@ -4,12 +4,12 @@ spring:
   application:
     name: gate-mgt
   datasource:
-    url: jdbc:mysql://${DB_HOST:localhost}:3306/gate_mgt?createDatabaseIfNotExist=true
+    url: jdbc:mysql://${DB_HOST:mysql}:3306/gate_mgt?createDatabaseIfNotExist=true
     username: ${DB_USER:root}
     password: ${DB_PASSWORD:8520}
   jpa:
     hibernate:
-      ddl-auto: validate
+      ddl-auto: update
     open-in-view: false
     properties:
       hibernate:
