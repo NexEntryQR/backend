@@ -65,7 +65,7 @@ class AttendanceScanIntegrationTest extends AbstractMysqlIntegrationTest {
 
         mockMvc.perform(post("/api/gates/{gateId}/scan", gateId)
                 .contentType(MediaType.APPLICATION_JSON)
-                .content("{\"code\": 1}"))
+                .content("{\"code\": 100}"))
             .andExpect(status().isCreated())
             .andExpect(jsonPath("$.zoneId").value(zoneId))
             .andExpect(jsonPath("$.gateId").value(gateId))
@@ -78,7 +78,7 @@ class AttendanceScanIntegrationTest extends AbstractMysqlIntegrationTest {
 
         mockMvc.perform(post("/api/gates/{gateId}/scan", gateId)
                 .contentType(MediaType.APPLICATION_JSON)
-                .content("{\"code\": 1}"))
+                .content("{\"code\": 100}"))
             .andExpect(status().isConflict());
 
         mockMvc.perform(post("/api/gates/{gateId}/scan", gateId)
@@ -152,8 +152,8 @@ class AttendanceScanIntegrationTest extends AbstractMysqlIntegrationTest {
             .andReturn();
         long vipGateId = JsonPathSupport.longValue(vipGateResult, "$.id");
 
-        // Regular zone codes are 1-5, so the VIP zone's codes continue from 6.
-        int vipCode = 6;
+        // Regular zone codes are 100-104, so the VIP zone's codes continue from 105.
+        int vipCode = 105;
 
         // A VIP-coded attendee must enter the regular zone first.
         mockMvc.perform(post("/api/gates/{gateId}/scan", regularInGateId)
@@ -255,21 +255,21 @@ class AttendanceScanIntegrationTest extends AbstractMysqlIntegrationTest {
 
         mockMvc.perform(post("/api/gates/{gateId}/scan", gateId)
                 .contentType(MediaType.APPLICATION_JSON)
-                .content("{\"code\": 1}"))
+                .content("{\"code\": 100}"))
             .andExpect(status().isCreated())
             .andExpect(jsonPath("$.direction").value("IN"))
             .andExpect(jsonPath("$.occupied").value(1));
 
         mockMvc.perform(post("/api/gates/{gateId}/scan", gateId)
                 .contentType(MediaType.APPLICATION_JSON)
-                .content("{\"code\": 1}"))
+                .content("{\"code\": 100}"))
             .andExpect(status().isCreated())
             .andExpect(jsonPath("$.direction").value("OUT"))
             .andExpect(jsonPath("$.occupied").value(0));
 
         mockMvc.perform(post("/api/gates/{gateId}/scan", gateId)
                 .contentType(MediaType.APPLICATION_JSON)
-                .content("{\"code\": 1}"))
+                .content("{\"code\": 100}"))
             .andExpect(status().isCreated())
             .andExpect(jsonPath("$.direction").value("IN"))
             .andExpect(jsonPath("$.occupied").value(1));

@@ -14,6 +14,6 @@ public interface ZoneCodeRepository extends JpaRepository<ZoneCode, Long> {
 
     void deleteByZoneId(Long zoneId);
 
-    @Query("SELECT COALESCE(MAX(zc.code), 0) FROM ZoneCode zc WHERE zc.event.id = :eventId")
+    @Query("SELECT COALESCE(MAX(zc.code), 99) FROM ZoneCode zc WHERE zc.event.id = :eventId")
     int findMaxCodeByEventId(@Param("eventId") Long eventId);
 }
